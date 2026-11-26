@@ -14,8 +14,9 @@ const ease: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 type SpecGroup = { category: string; items: { label: string; value: string }[] };
 type Product = {
-  slug: "x100" | "x200";
+  slug: "x100" | "x200" | "x400";
   model: string;
+  category?: string;
   badge?: string;
   accent: string;
   accentBg: string;
@@ -25,7 +26,10 @@ type Product = {
   description: string;
   features: string[];
   advantages: { title: string; description: string }[];
-  appFeatures: { title: string; description: string }[];
+  appFeatures?: { title: string; description: string }[];
+  images?: string[];
+  applications?: { title: string; description: string }[];
+  showSpectralChart?: boolean;
   specs: SpecGroup[];
 };
 type Article = {
@@ -91,6 +95,62 @@ const products: Product[] = [
       { category: "Optical", items: [{ label: "Spectral Range", value: "350-1050 nm" }, { label: "Spectral Resolution", value: "1 nm" }, { label: "Cosine Response", value: "+/-5% at 75 degree zenith" }, { label: "Source Compatibility", value: "LED, HPS, fluorescent, sunlight" }, { label: "Spectral Repeatability", value: "≥ 0.999" }, { label: "Long-term Drift", value: "< 2% per year" }, { label: "Non-linearity", value: "< 1% (within 6000 μmol/m²/s)" }, { label: "Spectral Width (FWHM)", value: "< 6 nm" }, { label: "Wavelength Repeatability", value: "± 1 nm" }, { label: "Directional Response", value: "± 5% @ 75°" }, { label: "Tilt Error", value: "< 0.5%" }, { label: "Temperature Response", value: "< 0.15% /°C" }, { label: "Daily Total Uncertainty", value: "< 5%" }, { label: "Sensor Operating Temperature", value: "-10 to 50 °C" }, { label: "Sensor Operating Humidity", value: "< 90% RH (non-condensing)" }] },
       { category: "Physical", items: [{ label: "Instrument Type", value: "Compact portable spectrometer" }, { label: "Workflow", value: "XPAR Analyzer App" }, { label: "Data Export", value: "CSV" }] },
       { category: "Electrical", items: [{ label: "Data Output Connector", value: "Aviation connector (via Type-C adapter)" }, { label: "Power Consumption", value: "200 mW" }, { label: "Operating Voltage", value: "3.3 V" }, { label: "Operating Current", value: "60 mA" }, { label: "Warranty", value: "3 years against defects in materials and workmanship" }] }
+    ]
+  },
+  {
+    slug: "x400",
+    model: "X-400",
+    category: "Multi-Parameter Environmental Sensor",
+    badge: "MULTI-PARAMETER",
+    accent: "#10B981",
+    accentBg: "rgba(16, 185, 129, 0.06)",
+    accentBorder: "rgba(16, 185, 129, 0.3)",
+    images: ["/x400_1.png", "/x400_2.png"],
+    listTitle: "Spectral measurement and climate monitoring for controlled environment agriculture",
+    detailTitle: "Multi-Parameter Environmental Sensor",
+    description: "Spectral measurement and climate monitoring for greenhouses and indoor farms. The GX-X400 combines spectral distribution measurement from 350 to 1050 nm and PPFD with CO₂, air temperature, relative humidity and barometric pressure monitoring. Multi-channel industrial inputs connect compatible external sensors for EC, pH, flow rate or air speed, supplying data for climate management and automation integration.",
+    features: ["Spectral measurement and PPFD", "CO₂ and climate monitoring", "Expandable industrial sensor inputs"],
+    advantages: [
+      { title: "Spectral measurement", description: "Measure spectral distribution across 350–1050 nm and PPFD to assess the intensity and composition of light reaching crops." },
+      { title: "Environmental monitoring", description: "Monitor CO₂, air temperature, relative humidity and barometric pressure alongside light conditions." },
+      { title: "Industrial data acquisition", description: "Connect compatible external sensors for EC, pH, flow rate or air speed through expandable industrial inputs." }
+    ],
+    applications: [
+      { title: "CEA monitoring", description: "Track light, CO₂ and climate conditions together." },
+      { title: "Greenhouses and vertical farms", description: "Supply data for lighting, ventilation and CO₂ dosing." },
+      { title: "Indoor growing and research", description: "Record spectral changes alongside environmental data." },
+      { title: "Automation systems", description: "Connect to external devices and control platforms via Modbus RTU." }
+    ],
+    showSpectralChart: false,
+    specs: [
+      { category: "Spectral & PPFD", items: [
+        { label: "Spectral measurement range", value: "350–1050 nm" },
+        { label: "PPFD measurement range", value: "0–20,000 µmol·m⁻²·s⁻¹" },
+        { label: "PPFD measurement accuracy", value: "±5%" }
+      ] },
+      { category: "Environmental monitoring", items: [
+        { label: "CO₂ measurement range", value: "400–5000 ppm" },
+        { label: "CO₂ measurement accuracy", value: "±(50 ppm + 3% of reading)" },
+        { label: "Air temperature measurement range", value: "−40 to +90 °C" },
+        { label: "Air temperature measurement accuracy", value: "±0.3 °C (typical)" },
+        { label: "Relative humidity measurement range", value: "0–90 %RH" },
+        { label: "Relative humidity measurement accuracy", value: "±2 %RH (10–90 %RH)" },
+        { label: "Barometric pressure measurement range", value: "300–1100 hPa" },
+        { label: "Barometric pressure measurement accuracy", value: "±1 hPa" }
+      ] },
+      { category: "Interfaces & electrical", items: [
+        { label: "Communication interface and protocol", value: "RS485 / Modbus RTU" },
+        { label: "Supply voltage", value: "12–24 V DC ±10%" },
+        { label: "Power consumption", value: "<5 W" }
+      ] },
+      { category: "Operating & physical", items: [
+        { label: "Operating temperature", value: "−20 to +60 °C" },
+        { label: "Storage temperature", value: "−40 to +85 °C" },
+        { label: "Operating humidity", value: "0–98 %RH" },
+        { label: "Ingress protection", value: "IP54" },
+        { label: "Dimensions", value: "220 × 130 × 45 mm" },
+        { label: "Weight", value: "Approx. 0.8 kg" }
+      ] }
     ]
   }
 ];
@@ -226,7 +286,7 @@ function Navbar() {
 
 function Footer() {
   const columns = [
-    { title: "Products", links: [{ label: "X-100", href: "/products/x100" }, { label: "X-200", href: "/products/x200" }] },
+    { title: "Products", links: [{ label: "X-100", href: "/products/x100" }, { label: "X-200", href: "/products/x200" }, { label: "X-400", href: "/products/x400" }] },
     { title: "Support", links: [{ label: "Product video", href: "/support/certificate#product-video" }, { label: "Certificate verification", href: "/support/certificate" }, { label: "Downloads", href: "/support/downloads" }] },
     { title: "Company", links: [{ label: "About", href: "/about" }, { label: "Resources", href: "/resources" }, { label: "Contact", href: "/contact" }] }
   ];
@@ -752,7 +812,7 @@ function DeviceMock({ model, badge }: { model: string; badge?: string }) {
 
 function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const imageCount = 3;
+  const imageCount = product.images?.length ?? 3;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -762,6 +822,7 @@ function ProductCard({ product, index = 0 }: { product: Product; index?: number 
   }, [imageCount]);
 
   const getProductImage = (imageIndex: number) => {
+    if (product.images) return product.images[imageIndex];
     const modelPrefix = product.slug === "x100" ? "X-100" : "X-200";
     return `/${modelPrefix}_${imageIndex + 1}.png`;
   };
@@ -802,7 +863,7 @@ function ProductShowcase() {
   return (
     <section className="section product-showcase">
       <div className="container">
-        <SectionHeader label="Products" tone="green" title={<>Built for <GradientText className="grad-products">Every Stage</GradientText></>} description="Portable spectral instruments for field validation, crop lighting audits, and professional research workflows." />
+        <SectionHeader label="Products" tone="green" title={<>Built for <GradientText className="grad-products">Every Stage</GradientText></>} description="Spectral instruments and environmental sensors for controlled environment agriculture, crop lighting and research." />
         <div className="product-grid">{products.map((product, index) => <ProductCard product={product} index={index} key={product.slug} />)}</div>
       </div>
     </section>
@@ -906,6 +967,7 @@ function AdvantageCard({ item, index }: { item: Product["advantages"][number]; i
 }
 
 function AppShowcase({ product }: { product: Product }) {
+  if (!product.appFeatures?.length) return null;
   return (
     <section className="section app-section">
       <div className="container app-layout">
@@ -934,29 +996,30 @@ function SpecTable({ specs }: { specs: SpecGroup[] }) {
 }
 
 function ProductDetailPage({ product }: { product: Product }) {
-  const jsonLd = { "@context": "https://schema.org", "@type": "Product", name: `XPAR ${product.model}`, brand: { "@type": "Brand", name: "XPAR Instruments" }, category: "Portable spectrometer", description: product.description };
+  const jsonLd = { "@context": "https://schema.org", "@type": "Product", name: `XPAR ${product.model}`, brand: { "@type": "Brand", name: "XPAR Instruments" }, category: product.category ?? "Portable spectrometer", description: product.description };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="product-detail-hero">
         <div className="container product-detail-grid">
           <Reveal>
-            <span className="section-pill green">Portable Spectrometer</span>
+            <span className="section-pill green">{product.category ?? "Portable Spectrometer"}</span>
             <h1>{product.detailTitle}</h1>
             <p>{product.description}</p>
-            <div className="hero-actions left"><Link className="button primary" href="/contact">Request Quote</Link><Link className="button ghost" href="/support/downloads">Download Datasheet</Link></div>
+            <div className="hero-actions left"><Link className="button primary" href="/contact">Request Quote</Link>{product.appFeatures?.length ? <Link className="button ghost" href="/support/downloads">Download Datasheet</Link> : <Link className="button ghost" href="#specifications">View Specifications</Link>}</div>
           </Reveal>
           <Reveal delay={0.1}><ProductCard product={product} /></Reveal>
         </div>
       </section>
       <section className="section">
         <div className="container">
-          <SectionHeader label="Technical advantages" tone="cyan" title={<>Key Technical <GradientText className="grad-cyan">Advantages</GradientText></>} description="A compact measurement platform for modern horticulture lighting teams." />
+          <SectionHeader label="Technical advantages" tone="cyan" title={<>Key Technical <GradientText className="grad-cyan">Advantages</GradientText></>} description={product.applications?.length ? "Combine spectral measurement, environmental monitoring and industrial data acquisition in one device." : "A compact measurement platform for modern horticulture lighting teams."} />
           <div className="three-grid">{product.advantages.map((item, index) => <AdvantageCard item={item} index={index} key={item.title} />)}</div>
         </div>
       </section>
+      {product.applications?.length ? <section className="section"><div className="container"><SectionHeader label="Applications" tone="pink" title={<>Designed for <GradientText className="grad-industry">Controlled Environments</GradientText></>} description="Use the GX-X400 measurement data to support lighting, climate and automation workflows." /><div className="three-grid x400-application-grid">{product.applications.map((item, index) => <AdvantageCard item={item} index={index} key={item.title} />)}</div></div></section> : null}
       <AppShowcase product={product} />
-      <section className="section"><div className="container"><SectionHeader label="Specifications" tone="yellow" title={<>Technical <GradientText className="grad-calibration">Specifications</GradientText></>} /><SpecTable specs={product.specs} /><div className="panel chart-panel" style={{ marginTop: '2rem' }}><h3>Relative Response to Photons</h3><SpectralResponseChart /><p>Flat spectral response from 350–1050 nm, maintaining ≥98% relative sensitivity across the full PAR and far-red range.</p></div></div></section>
+      <section className="section" id="specifications"><div className="container"><SectionHeader label="Specifications" tone="yellow" title={<>Technical <GradientText className="grad-calibration">Specifications</GradientText></>} /><SpecTable specs={product.specs} />{product.showSpectralChart !== false ? <div className="panel chart-panel" style={{ marginTop: '2rem' }}><h3>Relative Response to Photons</h3><SpectralResponseChart /><p>Flat spectral response from 350–1050 nm, maintaining ≥98% relative sensitivity across the full PAR and far-red range.</p></div> : null}</div></section>
     </>
   );
 }
@@ -1236,8 +1299,10 @@ function ArticlePage({ slug }: { slug: string }) {
 function RouteContent({ path }: { path: string }) {
   if (path === "/") return <HomePage />;
   if (path === "/products") return <ProductsPage />;
-  if (path === "/products/x100") return <ProductDetailPage product={products[0]} />;
-  if (path === "/products/x200") return <ProductDetailPage product={products[1]} />;
+  if (path.startsWith("/products/")) {
+    const product = products.find((item) => path === `/products/${item.slug}`);
+    return product ? <ProductDetailPage product={product} /> : null;
+  }
   if (path === "/about") return <AboutPage />;
   if (path === "/contact") return <ContactPage />;
   if (path === "/support/certificate") return <CertificatePage />;

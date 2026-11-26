@@ -1135,6 +1135,7 @@ input, textarea, select { font-family: inherit; }
 .product-detail-grid p { font-size: 16px; line-height: 1.75; color: var(--text-body); margin-bottom: 32px; }
 
 .three-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.x400-application-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .detail-feature { --accent: var(--cyan); }
 
 /* ─── App showcase ──────────────────────────────────────────── */
