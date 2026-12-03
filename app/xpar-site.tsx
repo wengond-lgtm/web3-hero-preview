@@ -14,7 +14,7 @@ const ease: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 type SpecGroup = { category: string; items: { label: string; value: string }[] };
 type Product = {
-  slug: "x100" | "x200" | "x400";
+  slug: "x100" | "x200" | "x300" | "x400";
   model: string;
   category?: string;
   badge?: string;
@@ -29,6 +29,7 @@ type Product = {
   appFeatures?: { title: string; description: string }[];
   images?: string[];
   applications?: { title: string; description: string }[];
+  softwareDescription?: string;
   showSpectralChart?: boolean;
   specs: SpecGroup[];
 };
@@ -95,6 +96,57 @@ const products: Product[] = [
       { category: "Optical", items: [{ label: "Spectral Range", value: "350-1050 nm" }, { label: "Spectral Resolution", value: "1 nm" }, { label: "Cosine Response", value: "+/-5% at 75 degree zenith" }, { label: "Source Compatibility", value: "LED, HPS, fluorescent, sunlight" }, { label: "Spectral Repeatability", value: "≥ 0.999" }, { label: "Long-term Drift", value: "< 2% per year" }, { label: "Non-linearity", value: "< 1% (within 6000 μmol/m²/s)" }, { label: "Spectral Width (FWHM)", value: "< 6 nm" }, { label: "Wavelength Repeatability", value: "± 1 nm" }, { label: "Directional Response", value: "± 5% @ 75°" }, { label: "Tilt Error", value: "< 0.5%" }, { label: "Temperature Response", value: "< 0.15% /°C" }, { label: "Daily Total Uncertainty", value: "< 5%" }, { label: "Sensor Operating Temperature", value: "-10 to 50 °C" }, { label: "Sensor Operating Humidity", value: "< 90% RH (non-condensing)" }] },
       { category: "Physical", items: [{ label: "Instrument Type", value: "Compact portable spectrometer" }, { label: "Workflow", value: "XPAR Analyzer App" }, { label: "Data Export", value: "CSV" }] },
       { category: "Electrical", items: [{ label: "Data Output Connector", value: "Aviation connector (via Type-C adapter)" }, { label: "Power Consumption", value: "200 mW" }, { label: "Operating Voltage", value: "3.3 V" }, { label: "Operating Current", value: "60 mA" }, { label: "Warranty", value: "3 years against defects in materials and workmanship" }] }
+    ]
+  },
+  {
+    slug: "x300",
+    model: "X-300",
+    category: "Environmental Monitor",
+    badge: "ENVIRONMENTAL MONITOR",
+    accent: "#10B981",
+    accentBg: "rgba(16, 185, 129, 0.06)",
+    accentBorder: "rgba(16, 185, 129, 0.3)",
+    images: ["/x300_1.png"],
+    listTitle: "Environmental monitoring and industrial data acquisition",
+    detailTitle: "Environmental Monitoring and Industrial Data Acquisition",
+    description: "The X-300 combines environmental monitoring and industrial data acquisition in one device. It measures CO₂ concentration, air temperature, relative humidity and barometric pressure, while expandable inputs support compatible external sensors. Designed for greenhouses, vertical farms and indoor growing, the X-300 provides data for climate management and integration with automation platforms.",
+    features: ["CO₂ and climate monitoring", "Comparative measurements and alarm thresholds", "RS485 / Modbus RTU integration"],
+    advantages: [
+      { title: "Integrated environmental monitoring", description: "Monitor temperature, humidity, CO₂ and barometric pressure together. Set alarm thresholds to receive timely alerts when readings exceed defined limits." },
+      { title: "Comparative environmental analysis", description: "Compare environmental data across measurement locations and time periods to identify differences and trends, refine environmental management and optimize cultivation practices." },
+      { title: "Standardized system integration", description: "Connect to compatible control platforms via RS485 / Modbus RTU, simplifying integration and centralizing data for ventilation, humidity management and CO₂ dosing." }
+    ],
+    applications: [
+      { title: "CEA monitoring", description: "Track key environmental conditions in controlled-environment agriculture facilities." },
+      { title: "Greenhouses and vertical farms", description: "Provide measurement data for ventilation, humidity management and CO₂ supplementation." },
+      { title: "Indoor growing and research", description: "Record environmental changes for growing trials, operational reviews and research." },
+      { title: "Automation systems", description: "Connect to compatible industrial control platforms through RS485 / Modbus RTU." }
+    ],
+    softwareDescription: "Connect the X-300 to Windows PC software to view real-time environmental readings, record measurements and review historical trends.",
+    showSpectralChart: false,
+    specs: [
+      { category: "Environmental parameters", items: [
+        { label: "CO₂ measurement range", value: "400–5000 ppm" },
+        { label: "CO₂ measurement accuracy", value: "±(50 ppm + 3% of reading)" },
+        { label: "Air temperature measurement range", value: "−40 to +90 °C" },
+        { label: "Air temperature accuracy", value: "±0.3 °C (typical)" },
+        { label: "Relative humidity measurement range", value: "0–90 %RH" },
+        { label: "Relative humidity accuracy", value: "±2 %RH (10–90 %RH)" },
+        { label: "Barometric pressure measurement range", value: "300–1100 hPa" },
+        { label: "Barometric pressure accuracy", value: "±1 hPa" }
+      ] },
+      { category: "Electrical, interface & mechanical", items: [
+        { label: "Communication interface and protocol", value: "RS485 / Modbus RTU" },
+        { label: "External sensor inputs", value: "Compatible sensors for EC, pH, liquid flow rate and air speed" },
+        { label: "Supply voltage", value: "12–24 V DC ±10%" },
+        { label: "Power consumption", value: "<5 W" },
+        { label: "Operating temperature", value: "−20 to +60 °C" },
+        { label: "Storage temperature", value: "−40 to +85 °C" },
+        { label: "Operating humidity", value: "0–98 %RH" },
+        { label: "Ingress protection", value: "IP54" },
+        { label: "Dimensions", value: "220 × 130 × 45 mm" },
+        { label: "Weight", value: "Approx. 0.8 kg" }
+      ] }
     ]
   },
   {
@@ -286,7 +338,7 @@ function Navbar() {
 
 function Footer() {
   const columns = [
-    { title: "Products", links: [{ label: "X-100", href: "/products/x100" }, { label: "X-200", href: "/products/x200" }, { label: "X-400", href: "/products/x400" }] },
+    { title: "Products", links: [{ label: "X-100", href: "/products/x100" }, { label: "X-200", href: "/products/x200" }, { label: "X-300", href: "/products/x300" }, { label: "X-400", href: "/products/x400" }] },
     { title: "Support", links: [{ label: "Product video", href: "/support/certificate#product-video" }, { label: "Certificate verification", href: "/support/certificate" }, { label: "Downloads", href: "/support/downloads" }] },
     { title: "Company", links: [{ label: "About", href: "/about" }, { label: "Resources", href: "/resources" }, { label: "Contact", href: "/contact" }] }
   ];
@@ -1017,7 +1069,8 @@ function ProductDetailPage({ product }: { product: Product }) {
           <div className="three-grid">{product.advantages.map((item, index) => <AdvantageCard item={item} index={index} key={item.title} />)}</div>
         </div>
       </section>
-      {product.applications?.length ? <section className="section"><div className="container"><SectionHeader label="Applications" tone="pink" title={<>Designed for <GradientText className="grad-industry">Controlled Environments</GradientText></>} description="Use the GX-X400 measurement data to support lighting, climate and automation workflows." /><div className="three-grid x400-application-grid">{product.applications.map((item, index) => <AdvantageCard item={item} index={index} key={item.title} />)}</div></div></section> : null}
+      {product.applications?.length ? <section className="section"><div className="container"><SectionHeader label="Applications" tone="pink" title={<>Designed for <GradientText className="grad-industry">Controlled Environments</GradientText></>} description={`Use ${product.model} measurement data to support climate management and automation workflows.`} /><div className="three-grid x400-application-grid">{product.applications.map((item, index) => <AdvantageCard item={item} index={index} key={item.title} />)}</div></div></section> : null}
+      {product.softwareDescription ? <section className="section app-section"><div className="container"><SectionHeader label="PC monitoring software" tone="cyan" title={<>Review <GradientText className="grad-cyan">Environmental Data</GradientText></>} description={product.softwareDescription} /></div></section> : null}
       <AppShowcase product={product} />
       <section className="section" id="specifications"><div className="container"><SectionHeader label="Specifications" tone="yellow" title={<>Technical <GradientText className="grad-calibration">Specifications</GradientText></>} /><SpecTable specs={product.specs} />{product.showSpectralChart !== false ? <div className="panel chart-panel" style={{ marginTop: '2rem' }}><h3>Relative Response to Photons</h3><SpectralResponseChart /><p>Flat spectral response from 350–1050 nm, maintaining ≥98% relative sensitivity across the full PAR and far-red range.</p></div> : null}</div></section>
     </>
